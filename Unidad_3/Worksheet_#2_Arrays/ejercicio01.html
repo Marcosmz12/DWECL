@@ -14,7 +14,7 @@
     <hr>
 
     <div>
-        <form>
+        <form id="formulario">
             <label for="nombre">Nombre del Alumno: </label><br>
             <input type="text" id="nombre" required><br>
 
@@ -29,20 +29,20 @@
 
             <br><br>
             <button type="button" onclick="registrarAlumno()">Registrar</button>
-            <button type="button" onclick="mediAlumbnos()">Media de las notas</button>
+            <button type="button" onclick="mediaNotas()">Media de las notas</button>
         </form>
     </div>
 
     <div>
         <h2>Alumnos registrados: </h2>
         <hr>
-        <ul>
-            <li id="resultado"></li>
-        </ul>
+        <ul id="resultado"></ul>
     </div>
 
     <div>
-        <h2>Media de las notas</h2><hr>
+        <h2>Media de las notas</h2>
+        <hr>
+        <ul id="resultadoMedias"></ul>
     </div>
 
 
@@ -55,21 +55,49 @@
             let nota2 = document.getElementById("nota2").value;
             let nota3 = document.getElementById("nota3").value;
 
+            if (!nombre || nota1 === "" || nota2 === "" || nota3 === "") {
+                alert("Por favor, rellena todos los campos.");
+                return;
+            }
+
+            if (nota1 < 0 || nota1 > 10 || nota2 < 0 || nota2 > 10 || nota3 < 0 || nota3 > 10) {
+                    alert("Las notas deben estar entre 0 y 10.");
+                    return;
+                }
+
             let alumno = `${nombre}, ${nota1}, ${nota2}, ${nota3}`;
             clase.push(alumno);
 
             console.log(clase);
-            document.getElementById("resultado").innerHTML += alumno + "<br>";
+            document.getElementById("resultado").innerHTML += `<li> ${alumno} </li>`;
         }
 
         function mediaNotas() {
-            let total = "";
+            const listaMedias = document.getElementById("resultadoMedias");
+            listaMedias.innerHTML = "";
 
-            for (let i = 0; i < clase.length; i++) {
-                const alumnos = clase[i].value;
-                
+            if (clase.length === 0) {
+                listaMedias.innerHTML = "<li>No hay alumnos registrados todavía.</li>"
             }
 
+            let total = 0;
+
+            for (let i = 0; i < clase.length; i++) {
+                const alumnos = clase[i].split(",");
+
+                let nombre = alumnos[0].trim();
+                let nota1 = parseInt(alumnos[1]);
+                let nota2 = parseInt(alumnos[2]);
+                let nota3 = parseInt(alumnos[3]);
+
+                let mediaAlumno = (nota1 + nota2 + nota3) / 3;
+                total += mediaAlumno;
+
+                listaMedias.innerHTML += `<li><strong>${nombre}</strong>: media de ${mediaAlumno.toFixed(2)}</li>`;
+            }
+
+            let mediaGeneral = total / clase.length;
+            listaMedias.innerHTML += `<li><strong>Media general de la clase: ${mediaGeneral.toFixed(2)}</strong></li>`;
 
         }
 
