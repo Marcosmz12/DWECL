@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operaciones con Array</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        button {
+            padding: 8px 14px;
+            margin: 5px 5px 15px 0;
+            cursor: pointer;
+        }
+
+        #salida {
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            padding: 12px;
+            border: 1px solid #ccc;
+            background-color: #f8f9fa;
+            min-height: 24px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Operaciones con Array (10 elementos)</h1>
+    <hr>
+
+    <button type="button" onclick="establecerACero(numeros)">a) Establecer a 0</button>
+    <button type="button" onclick="sumarUno(numeros)">b) Sumar 1 a cada elemento</button>
+    <button type="button" onclick="mostrarArray(numeros)">c) Mostrar array</button>
+
+    <p id="estado"></p>
+    <h3>Contenido del array:</h3>
+    <p id="salida"></p>
+
+    <script>
+        const numeros = [];
+
+        // a) Establecer los 10 elementos del array a cero
+        function establecerACero(arr) {
+            for (let i = 0; i < 10; i++) {
+                arr[i] = 0;
+            }
+            document.getElementById("estado").innerText = "Se han establecido los 10 elementos a 0.";
+        }
+
+        // b) Añadir 1 a cada uno de los elementos del array
+        function sumarUno(arr) {
+            if (arr.length === 0) {
+                alert("Primero pulsa 'a) Establecer a 0' para crear los 10 elementos.");
+                return;
+            }
+
+            for (let i = 0; i < arr.length; i++) {
+                arr[i] += 1;
+            }
+            document.getElementById("estado").innerText = "Se ha sumado 1 a cada elemento.";
+        }
+
+        // c) Mostrar los valores del array separados por espacios
+        function mostrarArray(arr) {
+            if (arr.length === 0) {
+                document.getElementById("salida").innerText = "El array está vacío.";
+                return;
+            }
+
+            document.getElementById("salida").innerText = arr.join(" ");
+        }
+    </script>
+</body>
+
+</html>

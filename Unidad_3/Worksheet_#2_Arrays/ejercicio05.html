@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pares e Impares</title>
+</head>
+
+<body>
+    <h1>Pares e Impares (1 al 1000)</h1>
+    <button type="button" onclick="paresImpares()">Generar y organizar</button>
+
+    <h3>Array original:</h3>
+    <p id="original"></p>
+
+    <h3>Array organizado (pares primero, impares después):</h3>
+    <p id="organizado"></p>
+
+    <script>
+        function paresImpares() {
+            let numeros = [];
+
+            for (let i = 0; i < 100; i++) {
+                numeros.push(Math.floor(Math.random() * 1000) + 1);
+            }
+
+            console.log("Array original:", numeros);
+            document.getElementById("original").innerText = numeros.join(", ");
+
+            let pares = [];
+            let impares = [];
+
+            for (let i = 0; i < numeros.length; i++) {
+                if (numeros[i] % 2 === 0) {
+                    pares.push(numeros[i]);
+                } else {
+                    impares.push(numeros[i]);
+                }
+            }
+
+            numeros = pares.concat(impares);
+
+            console.log("Array organizado:", numeros);
+            document.getElementById("organizado").innerText = numeros.join(", ");
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comisiones de Vendedores</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        main {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            align-items: flex-start;
+        }
+
+        .columna-formularios {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .tarjeta {
+            background-color: #ffffff;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 16px 20px;
+            min-width: 280px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+        }
+
+        h1,
+        h2 {
+            margin-top: 0;
+        }
+
+        hr {
+            width: 100%;
+            border: none;
+            border-top: 1px solid #ddd;
+            margin: 10px 0 15px 0;
+        }
+
+        input,
+        select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 7px;
+            margin: 4px 0 12px 0;
+            border: 1px solid #bbb;
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 8px 14px;
+            border: 1px solid #888;
+            border-radius: 4px;
+            background-color: #e9ecef;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #dde2e6;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border-bottom: 1px solid #ddd;
+            padding: 8px 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8f9fa;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Gestión de Comisiones de Vendedores</h1>
+        <p>Sueldo semanal: <strong>$200 base + 9%</strong> sobre las ventas brutas de la semana.</p>
+        <hr>
+    </header>
+
+    <main>
+        <div class="columna-formularios">
+            <!-- Formulario 1: Dar de alta -->
+            <div class="tarjeta">
+                <h2>1. Dar de alta vendedor</h2>
+                <hr>
+                <form id="formAlta">
+                    <label for="nombreVendedor">Nombre del vendedor:</label>
+                    <input type="text" id="nombreVendedor" placeholder="Ej: Angel Garcia">
+                    <button type="button" onclick="darDeAlta()">Dar de alta</button>
+                </form>
+            </div>
+
+            <!-- Formulario 2: Introducir ventas -->
+            <div class="tarjeta">
+                <h2>2. Introducir ventas</h2>
+                <hr>
+                <form id="formVentas">
+                    <label for="selectVendedor">Selecciona un vendedor:</label>
+                    <select id="selectVendedor">
+                        <option value="">-- No hay vendedores --</option>
+                    </select>
+
+                    <label for="importeVenta">Importe de la venta ($):</label>
+                    <input type="number" id="importeVenta" min="0.01" step="0.01" placeholder="Ej: 5000">
+
+                    <button type="button" onclick="agregarVenta()">Añadir venta</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Resultado: Tabla con ventas y sueldo final -->
+        <div class="tarjeta">
+            <h2>Resumen semanal de sueldos</h2>
+            <hr>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Vendedor</th>
+                        <th>Ventas brutas ($)</th>
+                        <th>Comisión 9% ($)</th>
+                        <th>Sueldo final ($)</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaVendedores">
+                    <tr>
+                        <td colspan="4">Todavía no hay vendedores dados de alta.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script>
+        const SUELDO_BASE = 200;
+        const PORCENTAJE_COMISION = 0.09;
+
+        // Arrays paralelos: vendedores[i] corresponde con ventas[i]
+        const vendedores = [];
+        const ventas = [];
+
+        function darDeAlta() {
+            let inputNombre = document.getElementById("nombreVendedor");
+            let nombre = inputNombre.value.trim();
+
+            if (!nombre) {
+                alert("Por favor, introduce el nombre del vendedor.");
+                return;
+            }
+
+            // Evitar vendedores duplicados
+            for (let i = 0; i < vendedores.length; i++) {
+                if (vendedores[i].toLowerCase() === nombre.toLowerCase()) {
+                    alert("Ese vendedor ya está dado de alta.");
+                    return;
+                }
+            }
+
+            vendedores.push(nombre);
+            ventas.push(0); // Empieza la semana con $0 en ventas
+
+            inputNombre.value = "";
+            actualizarVista();
+        }
+
+        function agregarVenta() {
+            let select = document.getElementById("selectVendedor");
+            let inputImporte = document.getElementById("importeVenta");
+
+            if (vendedores.length === 0 || select.value === "") {
+                alert("Primero debes dar de alta y seleccionar un vendedor.");
+                return;
+            }
+
+            let indice = parseInt(select.value);
+            let importe = parseFloat(inputImporte.value);
+
+            if (isNaN(importe) || importe <= 0) {
+                alert("Introduce un importe de venta válido mayor que 0.");
+                return;
+            }
+
+            // Sumamos la nueva venta al total semanal de ese vendedor
+            ventas[indice] += importe;
+
+            inputImporte.value = "";
+            actualizarVista(indice);
+        }
+
+        function calcularSueldo(totalVentas) {
+            return SUELDO_BASE + (totalVentas * PORCENTAJE_COMISION);
+        }
+
+        function actualizarVista(indiceSeleccionado = 0) {
+            const select = document.getElementById("selectVendedor");
+            const tbody = document.getElementById("tablaVendedores");
+
+            select.innerHTML = "";
+            tbody.innerHTML = "";
+
+            for (let i = 0; i < vendedores.length; i++) {
+                // Añadir opción al desplegable
+                let selected = (i === indiceSeleccionado) ? "selected" : "";
+                select.innerHTML += `<option value="${i}" ${selected}>${vendedores[i]}</option>`;
+
+                // Calcular comisión y sueldo final
+                let totalVentas = ventas[i];
+                let comision = totalVentas * PORCENTAJE_COMISION;
+                let sueldoFinal = calcularSueldo(totalVentas);
+
+                // Añadir fila a la tabla
+                tbody.innerHTML += `
+                    <tr>
+                        <td><strong>${vendedores[i]}</strong></td>
+                        <td>$${totalVentas.toFixed(2)}</td>
+                        <td>$${comision.toFixed(2)}</td>
+                        <td><strong>$${sueldoFinal.toFixed(2)}</strong></td>
+                    </tr>
+                `;
+            }
+        }
+    </script>
+</body>
+
+</html>

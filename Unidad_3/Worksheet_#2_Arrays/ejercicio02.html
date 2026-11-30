@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio02</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        main {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            align-items: flex-start;
+        }
+
+        /* Columna izquierda (contiene los dos formularios separados) */
+        main>div:first-child {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Tarjetas para los formularios y los resultados */
+        #formulario,
+        main>div:first-child>div,
+        main>div:nth-child(2),
+        main>div:nth-child(3) {
+            background-color: #ffffff;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 16px 20px;
+            min-width: 260px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+        }
+
+        h1,
+        h2 {
+            margin-top: 0;
+        }
+
+        hr {
+            width: 100%;
+            border: none;
+            border-top: 1px solid #ddd;
+            margin: 10px 0 15px 0;
+        }
+
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 6px;
+            margin: 4px 0 10px 0;
+            border: 1px solid #bbb;
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin-right: 6px;
+            border: 1px solid #888;
+            border-radius: 4px;
+            background-color: #e9ecef;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #dde2e6;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Información de la clase 2º DAW</h1>
+        <hr>
+    </header>
+
+    <main>
+        <div>
+            <form id="formulario">
+                <label for="nombre">Nombre del Alumno: </label><br>
+                <input type="text" id="nombre" required><br>
+
+                <label for="edad">Edad: </label><br>
+                <input type="number" id="edad" min="1" required><br>
+
+                <label for="nota1">Nota 1º Trimestre: </label><br>
+                <input type="number" id="nota1" required><br>
+
+                <label for="nota2">Nota 2º Trimestre: </label><br>
+                <input type="number" id="nota2" required><br>
+
+                <label for="nota3">Nota 3º Trimestre: </label><br>
+                <input type="number" id="nota3" required>
+
+                <br><br>
+                <button type="button" onclick="registrarAlumno()">Registrar</button>
+            </form>
+
+            <div>
+                <h2>Consultar nota de un alumno</h2>
+                <hr>
+                <form>
+                    <label for="numEstudiante">Número de estudiante (0, 1, 2...): </label><br>
+                    <input type="number" id="numEstudiante" min="0"><br>
+
+                    <label for="trimestre">Trimestre (1, 2, 3 o vacío para media): </label><br>
+                    <input type="number" id="trimestre" min="1" max="3"><br><br>
+
+                    <button type="button" onclick="consultarNota()">Consultar nota</button>
+                </form>
+                <p id="notaConsultada"></p>
+            </div>
+        </div>
+
+        <div>
+            <h2>Alumnos registrados: </h2>
+            <hr>
+            <ul id="resultado"></ul>
+        </div>
+    </main>
+
+    <script>
+        const clase = [];
+
+        function registrarAlumno() {
+            let nombre = document.getElementById("nombre").value.trim();
+            let edad = document.getElementById("edad").value;
+            let nota1 = document.getElementById("nota1").value;
+            let nota2 = document.getElementById("nota2").value;
+            let nota3 = document.getElementById("nota3").value;
+
+            if (!nombre || edad === "" || nota1 === "" || nota2 === "" || nota3 === "") {
+                alert("Por favor, rellena todos los campos.");
+                return;
+            }
+
+            if (parseInt(edad) < 1) {
+                alert("La edad debe ser mayor que 0.");
+                return;
+            }
+
+            if (parseFloat(nota1) < 0 || parseFloat(nota1) > 10 ||
+                parseFloat(nota2) < 0 || parseFloat(nota2) > 10 ||
+                parseFloat(nota3) < 0 || parseFloat(nota3) > 10) {
+                alert("Las notas deben estar entre 0 y 10.");
+                return;
+            }
+
+            let alumno = `${nombre}, ${edad}, ${nota1}, ${nota2}, ${nota3}`;
+            clase.push(alumno);
+
+            console.log(clase);
+            let indice = clase.length - 1;
+            document.getElementById("resultado").innerHTML += `<li><strong>[${indice}]</strong> ${alumno}</li>`;
+            document.getElementById("formulario").reset();
+        }
+
+        function obtenerNota(numEstudiante, trimestre) {
+            if (isNaN(numEstudiante) || numEstudiante < 0 || numEstudiante >= clase.length) {
+                return "Estudiante no encontrado";
+            }
+            const datos = clase[numEstudiante].split(",");
+            return parseFloat(datos[trimestre + 1]);
+        }
+
+        // Función sobreescrita (si no se indica trimestre, devuelve la media)
+        function obtenerNota(numEstudiante, trimestre) {
+            if (isNaN(numEstudiante) || numEstudiante < 0 || numEstudiante >= clase.length) {
+                return "Estudiante no encontrado";
+            }
+
+            const datos = clase[numEstudiante].split(",");
+
+            if (trimestre === undefined) {
+                let nota1 = parseFloat(datos[2]);
+                let nota2 = parseFloat(datos[3]);
+                let nota3 = parseFloat(datos[4]);
+                return (nota1 + nota2 + nota3) / 3;
+            }
+
+            if (trimestre >= 1 && trimestre <= 3) {
+                return parseFloat(datos[trimestre + 1]);
+            }
+
+            return "Trimestre no válido (debe ser 1, 2 o 3)";
+        }
+
+        function consultarNota() {
+            let num = parseInt(document.getElementById("numEstudiante").value);
+            let trimValor = document.getElementById("trimestre").value;
+
+            let resultado = (trimValor === "")
+                ? obtenerNota(num)
+                : obtenerNota(num, parseInt(trimValor));
+
+            if (typeof resultado === "number") {
+                resultado = resultado.toFixed(2);
+            }
+
+            document.getElementById("notaConsultada").innerText = "Resultado: " + resultado;
+        }
+    </script>
+</body>
+
+</html>
