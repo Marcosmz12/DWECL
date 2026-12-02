@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        //let car = {
+        //    marca: "Peugeot",
+        //    modelo: "206",
+        //    anio: 2003,
+        //    velocidad: 0,
+        //
+        //
+        //    acelerar: function () {
+        //        this.velocidad += 10;
+        //    },
+        //
+        //    frenar: function () {
+        //        this.velocidad -= 5;
+        //    }
+        //
+        //}
+        //
+        //console.log(car.marca)
+        //console.log(car.modelo)
+        //console.log(car.velocidad)
+        //console.log(coche.acelerar)
+        //console.log(coche.frenar)
+
+
+        class Coche {
+            constructor(ma, md) {
+                this.marca = ma,
+                    this.modelo = md,
+                    this.velocidad = 0
+            }
+
+            acelerar() {
+                this.velocidad += 10;
+            }
+
+            frenar() {
+                this.velocidad -= 5;
+            }
+
+            verVelocidad() {
+                return this.velocidad;
+            }
+
+        }
+
+        let carro = new Coche("Toyota", "Yaris GR")
+        console.log(carro);
+
+        carro.acelerar();
+        console.log("Velocidad: " + carro.verVelocidad());
+
+        carro.frenar();
+        console.log("Velocidad: " + carro.verVelocidad());
+
+
+        
+    </script>
+</body>
+
+</html>

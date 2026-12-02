@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Simulación de Dados</title>
+</head>
+
+<body>
+
+    <h2>Simulación de 36.000 lanzamientos de dos dados</h2>
+    <button onclick="simular()">Volver a lanzar</button>
+
+    <ul id="resultado"></ul>
+
+    <script>
+        function simular() {
+           
+            let frecuencias = new Array(13).fill(0);
+            const totalLanzamientos = 36000;
+
+            for (let i = 0; i < totalLanzamientos; i++) {
+                let dado1 = Math.floor(Math.random() * 6) + 1;
+                let dado2 = Math.floor(Math.random() * 6) + 1;
+                let suma = dado1 + dado2;
+
+                frecuencias[suma]++;
+            }
+
+            let html = "";
+            for (let i = 2; i <= 12; i++) {
+                html += "<li><strong>Suma " + i + ":</strong> " + frecuencias[i] + " veces</li>";
+            }
+
+            document.getElementById("resultado").innerHTML = html;
+        }
+
+        simular();
+    </script>
+
+</body>
+
+</html>
