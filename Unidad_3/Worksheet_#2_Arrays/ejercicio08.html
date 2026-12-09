@@ -3,41 +3,37 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Simulación de Dados</title>
+    <title>Ejercicio 8 - Dados (1D)</title>
 </head>
 
 <body>
-
     <h2>Simulación de 36.000 lanzamientos de dos dados</h2>
-    <button onclick="simular()">Volver a lanzar</button>
-
-    <ul id="resultado"></ul>
+    <pre id="resultado"></pre>
 
     <script>
-        function simular() {
-           
-            let frecuencias = new Array(13).fill(0);
-            const totalLanzamientos = 36000;
+        // Array unidimensional inicializado a 0 (usaremos los índices del 2 al 12)
+        const frecuencias = new Array(13).fill(0);
+        const lanzamientos = 36000;
 
-            for (let i = 0; i < totalLanzamientos; i++) {
-                let dado1 = Math.floor(Math.random() * 6) + 1;
-                let dado2 = Math.floor(Math.random() * 6) + 1;
-                let suma = dado1 + dado2;
+        for (let i = 0; i < lanzamientos; i++) {
+            const dado1 = Math.floor(Math.random() * 6) + 1;
+            const dado2 = Math.floor(Math.random() * 6) + 1;
+            const suma = dado1 + dado2;
 
-                frecuencias[suma]++;
-            }
-
-            let html = "";
-            for (let i = 2; i <= 12; i++) {
-                html += "<li><strong>Suma " + i + ":</strong> " + frecuencias[i] + " veces</li>";
-            }
-
-            document.getElementById("resultado").innerHTML = html;
+            frecuencias[suma]++;
         }
 
-        simular();
-    </script>
+        // Mostrar resultados
+        let salida = "Suma\tFrecuencia\tPorcentaje\n";
+        salida += "------------------------------------\n";
 
+        for (let suma = 2; suma <= 12; suma++) {
+            const porcentaje = ((frecuencias[suma] / lanzamientos) * 100).toFixed(2);
+            salida += `${suma}\t${frecuencias[suma]}\t\t${porcentaje}%\n`;
+        }
+
+        document.getElementById("resultado").textContent = salida;
+    </script>
 </body>
 
 </html>

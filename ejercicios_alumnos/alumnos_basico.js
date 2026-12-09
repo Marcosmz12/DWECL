@@ -21,7 +21,9 @@ let alumnos = [];
 
 const formulario = document.getElementById("formulario");
 const tablaAlumnos = document.getElementById("tablaAlumnos");
-const media = document.getElementById("media")
+const media = document.getElementById("media");
+
+cargarAlumnos();
 
 formulario.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -62,10 +64,10 @@ function mostrarAlumnos() {
         const celdaResultado = document.createElement("td");
         if (alumnos.aprobado()) {
             celdaResultado.textContent = "Aprobado";
-            celdaResultado.textContent = "aprobado";
+            celdaResultado.className = "aprobado";
         } else {
             celdaResultado.textContent = "Suspenso";
-            celdaResultado.textContent = "suspenso";
+            celdaResultado.className = "suspenso";
         }
 
         const celdaEliminar = document.createElement("td");
@@ -78,16 +80,52 @@ function mostrarAlumnos() {
 
         fila.append(celdaNombre, celdaEdad, celdaNota, celdaResultado, celdaEliminar);
         tablaAlumnos.appendChild(fila);
-    })
+    });
+
+    calcularMedia();
 };
 
 
 //Borrar Alumnos
 
 tablaAlumnos.addEventListener("click", function (e) {
-    if (e.target.classList.contains("eliminar")) {
+    if (e.target.classList.contains("Eliminar")) {
         const indice = Number(e.target.dataset.indice);
         alumnos.splice(indice, 1);
         mostrarAlumnos();
+        guardarAlumnos();
     }
 })
+
+function calcularMedia() {
+    if (alumnos.length === 0) {
+        media.textContent = "";
+        return;
+    }
+
+    let suma = 0;
+    alumnos.forEach((alumnos) => {
+        suma += alumnos.nota;
+    });
+
+
+    const notaMedia = suma / alumnos.length;
+    media.textContent = `Nota media: ${notaMedia}`
+}
+
+function guardarAlumnos() {
+    localStorage.setItem("alumnos", JSON.stringify(alumnos));
+
+}
+
+function cargarAlumnos() {
+    const datos = localStorage.getItem("alumnos");
+
+    if (datos !== null) {
+        const alumnosGurdados = JSON.parse(datos);
+
+        alumnos = alumnosGurdados.map(a => new Alumno(a.nombre, a.edad, a.nota));
+    }
+
+    mostrarAlumnos();
+}

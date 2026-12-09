@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ejercicio 10 - Misma página</title>
+</head>
+<body>
+  <h2>Reserva de Asientos (10 plazas)</h2>
+
+  <label>Tipo de asiento:</label>
+  <select id="clase">
+    <option value="First">First (1 al 5)</option>
+    <option value="Turista">Turista (6 al 10)</option>
+  </select>
+  <br><br>
+
+  <label>Nombre del pasajero:</label>
+  <input type="text" id="nombre">
+  <br><br>
+
+  <button onclick="reservar()">Reservar</button>
+
+  <!-- Aquí aparecerá la tarjeta de embarque en la misma página -->
+  <div id="tarjeta" style="margin-top: 20px;"></div>
+
+  <script>
+    // Array de 10 asientos: false = libre, true = ocupado
+    let asientos = [false, false, false, false, false, false, false, false, false, false];
+
+    function reservar() {
+      let clase = document.getElementById("clase").value;
+      let nombre = document.getElementById("nombre").value;
+      let cajaTarjeta = document.getElementById("tarjeta");
+
+      if (nombre === "") {
+        alert("Escribe un nombre.");
+        return;
+      }
+
+      // First: índices 0 al 4 | Turista: índices 5 al 9
+      let inicio = (clase === "First") ? 0 : 5;
+      let fin = (clase === "First") ? 4 : 9;
+      let asientoAsignado = -1;
+
+      // Buscar el primer asiento libre en esa clase
+      for (let i = inicio; i <= fin; i++) {
+        if (asientos[i] === false) {
+          asientos[i] = true;      // Marcar como ocupado
+          asientoAsignado = i + 1; // Número de asiento (1 a 10)
+          break;
+        }
+      }
+
+      if (asientoAsignado === -1) {
+        cajaTarjeta.innerHTML = "<p style='color: red;'>No quedan asientos libres en clase " + clase + ".</p>";
+      } else {
+        // Mostrar la tarjeta de embarque en la misma página
+        cajaTarjeta.innerHTML =
+          "<div style='border: 2px solid black; padding: 15px; width: 250px;'>" +
+            "<h3>Tarjeta de Embarque</h3>" +
+            "<p><b>Pasajero:</b> " + nombre + "</p>" +
+            "<p><b>Asiento:</b> " + asientoAsignado + "</p>" +
+            "<p><b>Clase:</b> " + clase + "</p>" +
+          "</div>";
+
+        document.getElementById("nombre").value = "";
+      }
+    }
+  </script>
+</body>
+</html>

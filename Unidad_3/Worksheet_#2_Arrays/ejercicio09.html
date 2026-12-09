@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 9 - Dados (2D)</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-family: sans-serif;
+        }
+
+        th,
+        td {
+            border: 1px solid #333;
+            padding: 8px 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #f0f0f0;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>Simulación de 36.000 lanzamientos (Sumas y Combinaciones 2D)</h2>
+    <div id="salida"></div>
+
+    <script>
+        const lanzamientos = 36000;
+        const sumas = new Array(13).fill(0);
+
+        // Crear array bidimensional de 6x6 inicializado a 0
+        const combinaciones = Array.from({ length: 6 }, () => new Array(6).fill(0));
+
+        for (let i = 0; i < lanzamientos; i++) {
+            const dado1 = Math.floor(Math.random() * 6) + 1;
+            const dado2 = Math.floor(Math.random() * 6) + 1;
+
+            sumas[dado1 + dado2]++;
+            combinaciones[dado1 - 1][dado2 - 1]++;
+        }
+
+        // Construir HTML para mostrar la tabla bidimensional
+        let html = "<h3>Tabla de combinaciones (Dado 1 vs Dado 2)</h3>";
+        html += "<table><tr><th>D1 \\ D2</th>";
+        for (let d2 = 1; d2 <= 6; d2++) {
+            html += `<th>${d2}</th>`;
+        }
+        html += "</tr>";
+
+        for (let d1 = 0; d1 < 6; d1++) {
+            html += `<tr><th>${d1 + 1}</th>`;
+            for (let d2 = 0; d2 < 6; d2++) {
+                html += `<td>${combinaciones[d1][d2]}</td>`;
+            }
+            html += "</tr>";
+        }
+        html += "</table>";
+
+        // Mostrar también el resumen de sumas
+        html += "<h3>Frecuencia de sumas</h3><ul>";
+        for (let s = 2; s <= 12; s++) {
+            html += `<li><strong>Suma ${s}:</strong> ${sumas[s]} veces</li>`;
+        }
+        html += "</ul>";
+
+        document.getElementById("salida").innerHTML = html;
+    </script>
+</body>
+
+</html>
