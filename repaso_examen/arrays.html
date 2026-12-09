@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let playlist = ["Canción A", "Canción B", "Canción C", "Canción D"];
+
+        // 1. Añadir al final y al principio
+        playlist.push("Canción E");
+        playlist.unshift("Intro");
+        // ["Intro", "Canción A", "Canción B", "Canción C", "Canción D", "Canción E"]
+
+        // 2. Eliminar la última y guardarla
+        const eliminada = playlist.pop(); // "Canción E"
+
+        // 3. Reemplazar "Canción B" y "Canción C" usando splice
+        const indiceB = playlist.indexOf("Canción B"); // 2
+        playlist.splice(indiceB, 2, "Canción X", "Canción Y");
+        // ["Intro", "Canción A", "Canción X", "Canción Y", "Canción D"]
+
+        // 4. Copiar los 2 primeros sin modificar el original
+        const favoritas = playlist.slice(0, 2); // ["Intro", "Canción A"]
+
+        // 5. Unir en un string
+        const textoPlaylist = playlist.join(" -> ");
+
+        console.log(eliminada);     // "Canción E"
+        console.log(favoritas);     // ["Intro", "Canción A"]
+        console.log(textoPlaylist); // "Intro -> Canción A -> Canción X -> Canción Y -> Canción D"
+    </script>
+</body>
+
+</html>
