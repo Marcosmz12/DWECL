@@ -15,6 +15,7 @@ function ejercicio01(cadena) {
     return contador;
 }
 //Ejemplo de uso:
+console.log("EJERCICIO 01")
 ejercicio01("AEIOU");
 
 //Ejercicio 02
@@ -33,7 +34,8 @@ function ejercicio02(limite = 100) {
     }
 }
 //Ejemplo de uso:
-ejercicio02(10);
+console.log("EJERCICIO 02")
+ejercicio02(15);
 
 //Ejercicio 03
 
@@ -52,6 +54,7 @@ function ejercicio03(texto) {
 }
 
 //Ejemplo de uso: 
+console.log("EJERCICIO 04")
 console.log(ejercicio03("(cc)")); // true
 console.log(ejercicio03(")(")); // false
 
@@ -59,28 +62,10 @@ console.log(ejercicio03(")(")); // false
 //Ejercicio 04
 
 function ejercicio04(minutos) {
-    let segundos = 0;
-
-    const reloj = setInterval(() => {
-        let m = minutos < 10 ? "0" + minutos : minutos;
-        let s = segundos < 10 ? "0" + segundos : segundos;
-
-        console.log(m + ":" + s);
-
-        if (minutos === 0 && segundos === 0) {
-            console.log("Tiempo terminado");
-            clearInterval(reloj);
-        } else if (segundos === 0) {
-            minutos--;
-            segundos = 59;
-        } else {
-            segundos--;
-        }
-    }, 1000);
+    
 }
 
-// Ejemplo de uso (con minutos enteros):
-ejercicio04(1);
+//Ejercicio 05
 
 function ejercicio05(fechas) {
     let menor = fechas[0];
@@ -99,6 +84,7 @@ function ejercicio05(fechas) {
 }
 
 // Ejemplo de uso:
+console.log("EJERCICIO 05")
 const listaFechas = ["10/05/2024", "01/12/2023", "20/01/2025", "15/08/2023"];
 console.log(ejercicio05(listaFechas)); // "15/08/2023"
 
@@ -126,6 +112,7 @@ function ejercicio06(productos, categoria) {
 }
 
 //Ejemplos de uso:
+console.log("EJERCICIO 06")
 console.log(ejercicio06(productos, "Electronica"))
 console.log(ejercicio06(productos, "Hogar"))
 
@@ -180,6 +167,7 @@ class CuentaCorriente extends Cuenta {
 }
 
 // --- Ejemplos de uso ---
+console.log("EJERCICIO 07");
 const cuentaBase = new Cuenta("Juan");
 cuentaBase.depositar(100);
 console.log(cuentaBase.retirar(50));  // true (saldo: 50)
