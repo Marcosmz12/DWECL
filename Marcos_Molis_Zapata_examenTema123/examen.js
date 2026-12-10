@@ -1,3 +1,6 @@
+//Marcos Molis Zapata 2ºDAW
+
+//ejercicio 01
 function ejercicio01(cadena) {
     const vocales = "aeiou";
     let contador = 0;
@@ -13,6 +16,8 @@ function ejercicio01(cadena) {
 }
 //Ejemplo de uso:
 ejercicio01("AEIOU");
+
+//Ejercicio 02
 
 function ejercicio02(limite = 100) {
     for (let i = 1; i <= limite; i++) {
@@ -30,6 +35,7 @@ function ejercicio02(limite = 100) {
 //Ejemplo de uso:
 ejercicio02(10);
 
+//Ejercicio 03
 
 function ejercicio03(texto) {
     let abiertos = 0;
@@ -50,6 +56,7 @@ console.log(ejercicio03("(cc)")); // true
 console.log(ejercicio03(")(")); // false
 
 
+//Ejercicio 04
 
 function ejercicio04(minutos) {
     let segundos = 0;
@@ -96,6 +103,8 @@ const listaFechas = ["10/05/2024", "01/12/2023", "20/01/2025", "15/08/2023"];
 console.log(ejercicio05(listaFechas)); // "15/08/2023"
 
 
+//Ejercicio 06
+
 const productos = [
     { id: 1, nombre: "Laptor Gamer", categoria: "Electronica", precio: 1500, stock: 10 },
     { id: 2, nombre: "Silla de Oficina", categoria: "Hogar", precio: 250, stock: 20 },
@@ -120,6 +129,7 @@ function ejercicio06(productos, categoria) {
 console.log(ejercicio06(productos, "Electronica"))
 console.log(ejercicio06(productos, "Hogar"))
 
+//Ejercicio 07
 
 // Clase base
 class Cuenta {
