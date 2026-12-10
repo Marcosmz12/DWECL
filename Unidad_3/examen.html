@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen</title>
+</head>
+
+<body>
+    <form action="">
+        <label for="nombre">Nombre</label>
+        <input type="text" name="nombre" id="nombre"><br><br>
+        <label for="edad">edad</label>
+        <input type="number" name="edad" id="edad"><br><br>
+        <label for="nota">Nota</label>
+        <input type="number" name="nota" id="nota"><br><br>
+        <button type="button" onclick="registrarAlumno()">Registrar</button>
+    </form>
+
+    <p id="alumnos"></p>
+    <p id="total"></p>
+    <p id="cantidad"></p>
+
+    <script>
+        const alumnos = [];
+        const notas = [];
+
+        function registrarAlumno() {
+            let nombre = document.getElementById("nombre").value;
+            let edad = document.getElementById("edad").value;
+            let nota = Number(document.getElementById("nota").value);
+
+
+            let alumno = `Nombre: ${nombre}, Edad: ${edad}, Nota: ${nota}`;
+            alumnos.push(alumno);
+            notas.push(nota);
+            console.log(alumnos);
+            document.getElementById("alumnos").innerHTML = alumnos.join("<br>");
+
+            let suma = totalNotas(...notas);
+            document.getElementById("total").innerHTML = `${suma}`
+
+            let cantidad = contarNotas(...notas);
+            document.getElementById("cantidad").innerHTML = cantidad;
+
+        }
+
+        function totalNotas(...theRest) {
+            let total = 0;
+            for (let i of theRest) {
+                total += i;
+            }
+            return total / alumnos.length;
+        }
+
+        function contarNotas(...theRest) {
+            let contador = 0;
+            for (let i of theRest) {
+                contador++;
+            }
+            return contador;
+        }
+    </script>
+</body>
+
+</html>
